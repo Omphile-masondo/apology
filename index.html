@@ -1,1 +1,90 @@
-# apology
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>For Mandla</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; justify-content: center; align-items: center;
+    padding: 20px; font-family: Georgia, serif; color: #fff;
+    background: linear-gradient(160deg, #12122b, #3b1d4a, #6b2d52);
+  }
+  .screen { display: none; width: 100%; max-width: 440px; text-align: center; animation: fade .8s ease; }
+  .screen.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 50% { transform: scale(1.1); } }
+  h1 { font-size: 1.8rem; margin-bottom: 14px; }
+  p { line-height: 1.7; margin-bottom: 14px; }
+  .envelope { font-size: 5rem; margin: 20px; animation: pulse 1.8s infinite; }
+  .card { background: #fffaf3; color: #3a2a35; border-radius: 16px; padding: 26px; text-align: left; min-height: 220px; }
+  button, .reply {
+    display: block; width: 100%; margin-top: 14px; padding: 14px; border: 0; border-radius: 30px;
+    background: #ff8fab; color: #2b0f1c; font: bold 1rem Georgia, serif; cursor: pointer; text-decoration: none;
+  }
+  .dots { margin-top: 14px; letter-spacing: 6px; }
+</style>
+</head>
+<body>
+
+<div class="screen active" id="start">
+  <h1>Mandla, this is for you</h1>
+  <div class="envelope">💌</div>
+  <p>I made this because I want to explain properly.</p>
+  <button onclick="show('story')">Open it</button>
+</div>
+
+<div class="screen" id="story">
+  <div class="card">
+    <p id="text"></p>
+  </div>
+  <div class="dots" id="dots"></div>
+  <button id="next" onclick="nextPage()">Next</button>
+</div>
+
+<div class="screen" id="choose">
+  <h1>What I want is us ❤️</h1>
+  <p>You get to choose what happens next. Any answer is okay, as long as it's honest.</p>
+  <a class="reply" data-msg="I read it. Let's video call.">📹 Let's video call</a>
+  <a class="reply" data-msg="I read it. Let's have a phone call.">📞 Let's talk on the phone</a>
+  <a class="reply" data-msg="I read it. I need some time.">⏳ I need some time</a>
+</div>
+
+<script>
+  // EDIT YOUR LETTER HERE. Only keep what is true.
+  const pages = [
+    "I'm sorry for how things have been between us. I understand that waiting to see me has been frustrating.",
+    "I haven't been making up stories. I have a child, and that affects when I can get away.",
+    "I should have found a way to make you feel sure that I want you in my life.",
+    "I know what I want. I want to be with you. I can't meet you right now, but I still want us to stay close in ways I can manage.",
+    "I love you. I've missed you. 💕"
+  ];
+  let i = 0;
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id === 'story') render();
+  }
+
+  function render() {
+    document.getElementById('text').textContent = pages[i];
+    document.getElementById('dots').textContent =
+      pages.map((_, n) => n === i ? '●' : '○').join('');
+  }
+
+  function nextPage() {
+    i++;
+    if (i < pages.length) render();
+    else show('choose');
+  }
+
+  // Opens your WhatsApp chat with the reply typed in. He just taps send.
+  document.querySelectorAll('.reply').forEach(a => {
+    a.href = 'https://wa.me/27618264595?text=' + encodeURIComponent(a.dataset.msg);
+  });
+</script>
+</body>
+</html>
