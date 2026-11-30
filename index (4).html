@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>For Mandla</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; justify-content: center; align-items: center;
+    padding: 20px; font-family: Georgia, serif; color: #fff;
+    background: linear-gradient(160deg, #12122b, #3b1d4a, #6b2d52);
+  }
+  .screen { display: none; width: 100%; max-width: 440px; text-align: center; animation: fade .8s ease; }
+  .screen.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 50% { transform: scale(1.1); } }
+  h1 { font-size: 1.8rem; margin-bottom: 14px; }
+  p { line-height: 1.7; margin-bottom: 14px; }
+  .envelope { font-size: 5rem; margin: 20px; animation: pulse 1.8s infinite; }
+  .card { background: #fffaf3; color: #3a2a35; border-radius: 16px; padding: 26px; text-align: left; min-height: 220px; }
+  button, .reply {
+    display: block; width: 100%; margin-top: 14px; padding: 14px; border: 0; border-radius: 30px;
+    background: #ff8fab; color: #2b0f1c; font: bold 1rem Georgia, serif; cursor: pointer; text-decoration: none;
+  }
+  .heart { position: fixed; bottom: -50px; pointer-events: none; animation: rise 2s ease-out forwards; }
+  @keyframes rise { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+  .reply { border-radius: 14px; border: 2px dashed #6b2d52; background: #fffaf3; }
+  .reply big, .reply small { display: block; }
+  .reply small { margin-top: 5px; font-weight: normal; }
+  .dots { margin-top: 14px; letter-spacing: 6px; }
+</style>
+</head>
+<body>
+
+<div class="screen active" id="start">
+  <h1>Mandla, this is for you</h1>
+  <div class="envelope">💌</div>
+  <p>I made this because I want to explain properly.</p>
+  <button onclick="show('story')">Open it</button>
+</div>
+
+<div class="screen" id="story">
+  <div class="card">
+    <p id="text"></p>
+  </div>
+  <div class="dots" id="dots"></div>
+  <button id="next" onclick="nextPage()">Next</button>
+</div>
+
+<div class="screen" id="choose">
+  <h1>Can you forgive me? 🥺</h1>
+  <p>You get to choose what happens next. Any answer is okay, as long as it's honest.</p>
+  <a class="reply" data-msg="I forgive you. Let's try again."><big>❤️ I forgive you</big><small>Let's try again</small></a>
+  <a class="reply" data-msg="I'm still hurt, but I'm willing to talk."><big>❤️‍🩹 I'm still hurt</big><small>But I'm willing to talk</small></a>
+  <a class="reply" data-msg="I need some time to think."><big>🕊️ I need time</big><small>Let me think about it</small></a>
+</div>
+
+<script>
+  // EDIT YOUR LETTER HERE. Only keep what is true.
+  const pages = [
+    "Mandla, I'm sorry. I understand that you feel I wasted your time, and I'm sorry for hurting you. Your time and your feelings matter to me.",
+    "I haven't been making up stories. I have a child, and that affects when I can get away.",
+    "I should have found a way to make you feel sure that I want you in my life.",
+    "I know what I want. I want to be with you. I can't meet you right now, but I still want us to stay close in ways I can manage.",
+    "I love you. I've missed you. 💕"
+  ];
+  let i = 0;
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id === 'story') render();
+  }
+
+  function render() {
+    document.getElementById('text').textContent = pages[i];
+    document.getElementById('dots').textContent =
+      pages.map((_, n) => n === i ? '●' : '○').join('');
+  }
+
+  function nextPage() {
+    i++;
+    if (i < pages.length) render();
+    else show('choose');
+  }
+
+  // Opens your WhatsApp chat with the reply typed in. He just taps send.
+  document.querySelectorAll('.reply').forEach(a => {
+    a.href = 'https://wa.me/27618264595?text=' + encodeURIComponent(a.dataset.msg);
+    // Show hearts first, then open WhatsApp
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      popHearts();
+      setTimeout(() => location.href = a.href, 1800);
+    });
+  });
+
+  function popHearts() {
+    const hearts = ['❤️', '💕', '💖', '💗'];
+    for (let n = 0; n < 35; n++) {
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.textContent = hearts[n % hearts.length];
+      h.style.left = Math.random() * 90 + 'vw';
+      h.style.fontSize = 20 + Math.random() * 25 + 'px';
+      h.style.animationDelay = Math.random() * 0.6 + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 2700);
+    }
+  }
+</script>
+</body>
+</html>
