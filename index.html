@@ -24,6 +24,11 @@
     display: block; width: 100%; margin-top: 14px; padding: 14px; border: 0; border-radius: 30px;
     background: #ff8fab; color: #2b0f1c; font: bold 1rem Georgia, serif; cursor: pointer; text-decoration: none;
   }
+  .heart { position: fixed; bottom: -50px; pointer-events: none; animation: rise 2s ease-out forwards; }
+  @keyframes rise { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+  .reply { border-radius: 14px; border: 2px dashed #6b2d52; background: #fffaf3; }
+  .reply big, .reply small { display: block; }
+  .reply small { margin-top: 5px; font-weight: normal; }
   .dots { margin-top: 14px; letter-spacing: 6px; }
 </style>
 </head>
@@ -45,17 +50,17 @@
 </div>
 
 <div class="screen" id="choose">
-  <h1>What I want is us ❤️</h1>
+  <h1>Can you forgive me? 🥺</h1>
   <p>You get to choose what happens next. Any answer is okay, as long as it's honest.</p>
-  <a class="reply" data-msg="I read it. Let's video call.">📹 Let's video call</a>
-  <a class="reply" data-msg="I read it. Let's have a phone call.">📞 Let's talk on the phone</a>
-  <a class="reply" data-msg="I read it. I need some time.">⏳ I need some time</a>
+  <a class="reply" data-msg="I forgive you. Let's try again."><big>❤️ I forgive you</big><small>Let's try again</small></a>
+  <a class="reply" data-msg="I'm still hurt, but I'm willing to talk."><big>❤️‍🩹 I'm still hurt</big><small>But I'm willing to talk</small></a>
+  <a class="reply" data-msg="I need some time to think."><big>🕊️ I need time</big><small>Let me think about it</small></a>
 </div>
 
 <script>
   // EDIT YOUR LETTER HERE. Only keep what is true.
   const pages = [
-    "I'm sorry for how things have been between us. I understand that waiting to see me has been frustrating.",
+    "Mandla, I'm sorry. I understand that you feel I wasted your time, and I'm sorry for hurting you. Your time and your feelings matter to me.",
     "I haven't been making up stories. I have a child, and that affects when I can get away.",
     "I should have found a way to make you feel sure that I want you in my life.",
     "I know what I want. I want to be with you. I can't meet you right now, but I still want us to stay close in ways I can manage.",
@@ -84,7 +89,27 @@
   // Opens your WhatsApp chat with the reply typed in. He just taps send.
   document.querySelectorAll('.reply').forEach(a => {
     a.href = 'https://wa.me/27618264595?text=' + encodeURIComponent(a.dataset.msg);
+    // Show hearts first, then open WhatsApp
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      popHearts();
+      setTimeout(() => location.href = a.href, 1800);
+    });
   });
+
+  function popHearts() {
+    const hearts = ['❤️', '💕', '💖', '💗'];
+    for (let n = 0; n < 35; n++) {
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.textContent = hearts[n % hearts.length];
+      h.style.left = Math.random() * 90 + 'vw';
+      h.style.fontSize = 20 + Math.random() * 25 + 'px';
+      h.style.animationDelay = Math.random() * 0.6 + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 2700);
+    }
+  }
 </script>
 </body>
 </html>
